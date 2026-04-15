@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7'A Elite — School 18</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent: #00f2ff;
+            --accent-glow: rgba(0, 242, 255, 0.5);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(125, 0, 255, 0.05) 0%, transparent 40%);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Hero */
+        header {
+            height: 60vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: grayscale(40%) blur(2px);
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(to bottom, #fff, var(--text-dim));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: -100px auto 100px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Leaders Grid */
+        .leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .leader-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .leader-item img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            margin-bottom: 20px;
+        }
+
+        .leader-item h3 { margin: 10px 0; font-size: 1.5rem; }
+        .leader-item .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Events Section */
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .admin-login-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .admin-login-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        .event-item {
+            padding: 20px;
+            border-left: 2px solid var(--accent);
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 10px;
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Admin Panel Hidden */
+        #admin-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        #admin-panel input {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            width: 70%;
+            margin-right: 10px;
+        }
+
+        .btn-add {
+            background: var(--accent);
+            color: black;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* List */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .student-name {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .student-name:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 16px;
+            opacity: 0.8;
+            transition: 0.5s;
+        }
+        .gallery img:hover { opacity: 1; transform: scale(1.01); }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://s10.iimage.su/s/15/gEfr18cxsQ7S1LsVmMNEDcpOpDC1p5mpzkyPUpHSq.jpg" class="hero-img">
+    <div class="hero-content">
+        <p>Official Website</p>
+        <h1>СЕДЬМОЙ "А"</h1>
+    </div>
+</header>
+
+<div class="container">
+    
+    <section class="glass-card">
+        <div class="leaders-grid">
+            <div class="leader-item">
+                <img src="https://s10.iimage.su/s/15/g3f0tVnxsMpNWWVcI5afLzAX4oP0nZPz7iph6Bpgu.png" alt="Даниил">
+                <div class="badge">Староста</div>
+                <h3>Даниил Тимошин</h3>
+            </div>
+            
+            <div class="leader-item">
+                <img src="https://s10.iimage.su/s/15/gEfr18cxsQ7S1LsVmMNEDcpOpDC1p5mpzkyPUpHSq.jpg" alt="Нина Ивановна">
+                <div class="badge">Классный руководитель</div>
+                <h3>Конорева Нина Ивановна</h3>
+            </div>
+
+            <div class="leader-item">
+                <img src="https://s10.iimage.su/s/15/gGudNXUx3yaB3138EPA1UCFuGiR3h9RP5aREbzJZr.png" alt="Элина">
+                <div class="badge">Заместитель</div>
+                <h3>Элина Лаптева</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-card">
+        <div class="events-header">
+            <h2>Важные события</h2>
+            <button class="admin-login-btn" onclick="checkAdmin()">Admin Panel</button>
+        </div>
+        
+        <div id="event-list">
+            <div class="event-item">
+                <span>Запуск официального сайта 7А</span>
+                <span style="color: var(--accent)">Сегодня</span>
+            </div>
+            <div class="event-item">
+                <span>Экскурсия в Музей Космонавтики</span>
+                <span style="color: var(--text-dim)">Скоро</span>
+            </div>
+        </div>
+
+        <div id="admin-panel">
+            <input type="text" id="event-text" placeholder="Опишите событие...">
+            <button class="btn-add" onclick="addEvent()">Опубликовать</button>
+        </div>
+    </section>
+
+    <section class="glass-card">
+        <h2 style="margin-bottom: 30px;">Команда класса</h2>
+        <div class="students-grid">
+            <div class="student-name">Базанов Матвей</div>
+            <div class="student-name">Биливская Яна</div>
+            <div class="student-name">Бочков Павел</div>
+            <div class="student-name">Веселова Софья</div>
+            <div class="student-name">Вервекин Роман</div>
+            <div class="student-name">Грачева Софья</div>
+            <div class="student-name">Дерябина Елизавета</div>
+            <div class="student-name">Дронов Дмитрий</div>
+            <div class="student-name">Ермаков Адриан</div>
+            <div class="student-name">Ермаков Ярослав</div>
+            <div class="student-name">Иванова Дарья</div>
+            <div class="student-name">Карасева Анна</div>
+            <div class="student-name">Коваленко Анжелика</div>
+            <div class="student-name">Космицкий Александр</div>
+            <div class="student-name">Лаптева Элина</div>
+            <div class="student-name">Малыхин Сергей</div>
+            <div class="student-name">Мальцева Милана</div>
+            <div class="student-name">Молоканкина Ева</div>
+            <div class="student-name">Новикова Татьяна</div>
+            <div class="student-name">Переезчиков Арсений</div>
+            <div class="student-name">Прудникова Мария</div>
+            <div class="student-name">Рыбина Милана</div>
+            <div class="student-name">Савчин Савелий</div>
+            <div class="student-name">Семина Екатерина</div>
+            <div class="student-name">Симикян Ваге</div>
+            <div class="student-name">Солодова Екатерина</div>
+            <div class="student-name">Татьянин Никита</div>
+            <div class="student-name">Тимошин Даниил</div>
+            <div class="student-name">Толкачева Полина</div>
+            <div class="student-name">Фляшинская Дарья</div>
+            <div class="student-name">Хотеев Арсений</div>
+            <div class="student-name">Ушакова Ксения</div>
+            <div class="student-name">Цымбалюк Артемий</div>
+        </div>
+    </section>
+
+    <section class="glass-card">
+        <h2>Фотогалерея</h2>
+        <div class="gallery">
+            <img src="https://s10.iimage.su/s/15/gEfr18cxsQ7S1LsVmMNEDcpOpDC1p5mpzkyPUpHSq.jpg" alt="Фото 1">
+            <img src="https://s10.iimage.su/s/15/gGiM2BUxUKXdbPaqN3uvZcBF9GGv87dWWrompvq7J.jpg" alt="Фото 2">
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    &copy; 2024 Класс 7 "А" • Школа №18 г. Калуги <br>
+    Developed for the community
+</footer>
+
+<script>
+    function checkAdmin() {
+        const pass = prompt("Введите пароль доступа:");
+        if (pass === "7A333000") {
+            document.getElementById('admin-panel').style.display = 'block';
+            alert("Доступ разрешен. Привет, Даниил!");
+        } else {
+            alert("Ошибка доступа.");
+        }
+    }
+
+    function addEvent() {
+        const text = document.getElementById('event-text').value;
+        if (text.trim() !== "") {
+            const list = document.getElementById('event-list');
+            const item = document.createElement('div');
+            item.className = 'event-item';
+            item.innerHTML = `<span>${text}</span><span style="color: var(--accent)">Новое</span>`;
+            list.prepend(item);
+            document.getElementById('event-text').value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
